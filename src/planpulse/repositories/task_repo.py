@@ -411,42 +411,6 @@ def ubah_checklist(
     return koneksi.update(query, (selesai, checklist_id))
 
 
-
-def ambil_checklist_theo_task(
-    koneksi: KoneksiMariaDB, task_id: str
-) -> list[tuple]:
-    """Ambil checklist untuk tugas tertentu."""
-    query = """
-        SELECT checklist_id, item, selesai
-        FROM task_checklists
-        WHERE task_id = ?
-    """
-    return koneksi.select(query, (task_id,))
-
-
-def tambah_checklist(
-    koneksi: KoneksiMariaDB, task_id: str, item: str, selesai: bool = False
-) -> int:
-    """Tambah checklist item untuk tugas."""
-    query = """
-        INSERT INTO task_checklists (task_id, item, selesai)
-        VALUES (?, ?, ?)
-    """
-    return koneksi.insert(query, (task_id, item, selesai))
-
-
-def ubah_checklist(
-    koneksi: KoneksiMariaDB, checklist_id: int, selesai: bool
-) -> int:
-    """Update status selesai pada checklist item."""
-    query = """
-        UPDATE task_checklists
-        SET selesai = ?
-        WHERE checklist_id = ?
-    """
-    return koneksi.update(query, (selesai, checklist_id))
-
-
 def ambil_attachment_theo_task(
     koneksi: KoneksiMariaDB, task_id: str
 ) -> list[tuple]:
